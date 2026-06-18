@@ -1,27 +1,59 @@
-# AngularWorkspace
+# 🧪 angular-workspace 🎨
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Welcome to my personal Angular playground! This repository serves as a centralized workspace dedicated to mastering advanced frontend concepts, experimenting with modern Angular features, and developing a highly reusable UI design system from scratch.
 
-## Development server
+It doubles as my active technical portfolio, showcasing clean code architecture, state management, and modern CSS methodologies.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+---
 
-## Code scaffolding
+## 🚀 Repository Goals
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Mastering Frontend Foundations:** Deep diving into Angular, TypeScript, RxJS, and Angular Signals.
+- **Component Architecture:** Building a custom UI Design System/Component Library with a focus on reusability, accessibility (A11Y), and clean styling.
+- **Best Practices:** Implementing proper folder structures, linting, and professional Git workflows.
 
-## Build
+---
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 📂 Project Structure
 
-## Running unit tests
+This workspace is managed as a Monorepo structure:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- **apps/** : Frontend applications and practice labs (e.g., future feature demos, dashboards, and mini-apps)
+- **libs/** : Reusable shared libraries (e.g., Custom UI Component Library / Design System)
 
-## Running end-to-end tests
+---
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## 🛠️ Tech Stack & Tools
 
-## Further help
+- **Framework:** Angular
+- **Language:** TypeScript
+- **State/Reactivity:** Angular Signals & RxJS
+- **Styling:** SCSS / Modern CSS
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+---
+
+## 📈 Roadmap & Learning Phases
+
+### 🔹 Phase 1: Frontend Mastery (Core Logic)
+
+- [ ] Set up the initial workspace and baseline configurations.
+- [ ] Build standalone feature labs (e.g., handling complex API flows, form validations).
+- [ ] Implement reactive states using Angular Signals.
+
+### 🔸 Phase 2: Custom UI Design System
+
+- [ ] Initialize a dedicated UI component library.
+- [ ] Develop core reusable elements (Buttons, Inputs, Modals, Badges).
+- [ ] Set up a documentation layout or demo page to showcase the UI components in action.
+
+---
+
+## 📇 Contact & About Me
+
+- **Developer:** Lily (Siriluk)
+- **Role:** Senior UI Developer
+- **Interests:** Crafting pixel-perfect user interfaces, clean code architecture, and reading mysteries/novels. 📖✨
+
+---
+
+_Happy Coding! Feel free to explore the code or branches as this repository grows._
