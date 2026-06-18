@@ -1,0 +1,48 @@
+:host {
+  .parent-container {
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 40px auto;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+
+    .button-group {
+      margin-bottom: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 15px;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+
+      &-wrong {
+        background-color: #f44336;
+
+        &:hover {
+          background-color: #d32f2f;
+        }
+      }
+
+      &-right {
+        background-color: #4caf50;
+
+        &:hover {
+          background-color: #388e3c;
+        }
+      }
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid #eee;
+      margin: 20px 0;
+    }
+  }
+}

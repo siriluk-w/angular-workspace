@@ -1,0 +1,21 @@
+<div class="parent-container">
+  <h2>Main Dashboard Page</h2>
+  <p>
+    Current Data in Dashboard: <b>{{ user.name }}</b> ({{ user.role }})
+  </p>
+
+  <div class="button-group">
+    <button class="btn btn-wrong" (click)="updateWrongWay()">
+      Mutate Data (Wrong Way)
+    </button>
+
+    <button class="btn btn-right" (click)="updateRightWay()">
+      New Reference (Right Way)
+    </button>
+  </div>
+
+  <hr class="divider" />
+
+  <app-user-profile [user]="user" (statusUpdated)="handleStatusUpdate($event)">
+  </app-user-profile>
+</div>

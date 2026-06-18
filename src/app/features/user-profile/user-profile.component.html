@@ -1,0 +1,12 @@
+<div class="child-container">
+  <h3 class="child-title">Child Component (UserProfileComponent)</h3>
+  <p class="strategy-badge">
+    <b>Detection Strategy:</b> ChangeDetectionStrategy.OnPush
+  </p>
+  <p><b>Name:</b> {{ user.name }}</p>
+  <p><b>Role:</b> {{ user.role }}</p>
+
+  <button class="action-btn" (click)="sendNotificationToParent()">
+    Submit Data to Parent
+  </button>
+</div>
