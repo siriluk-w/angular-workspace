@@ -1,5 +1,30 @@
 <div class="parent-container">
-  <h2>Main Dashboard Page</h2>
+  <h2 class="page-title">🏢 Main Dashboard Page</h2>
+
+  <div class="card card-search">
+    <h3 class="card-title">🔍 Flight Search (switchMap)</h3>
+    <input
+      #box
+      class="input-field"
+      type="text"
+      placeholder="Type a city..."
+      (keyup)="onSearchInput(box.value)"
+    />
+    <p class="status-text"><b>Live Server Status:</b> {{ searchResult }}</p>
+  </div>
+
+  <div class="card card-booking">
+    <h3 class="card-title">🎫 Ticket Booking (mergeMap)</h3>
+    <button class="btn btn-info" (click)="onBookFlight()">
+      Click Multiple Times Quickly!
+    </button>
+    <ul class="log-list">
+      <li class="log-item" *ngFor="let log of bookingLogs">{{ log }}</li>
+    </ul>
+  </div>
+
+  <hr class="divider" />
+
   <p>
     Current Data in Dashboard: <b>{{ user.name }}</b> ({{ user.role }})
   </p>
@@ -13,8 +38,6 @@
       New Reference (Right Way)
     </button>
   </div>
-
-  <hr class="divider" />
 
   <app-user-profile [user]="user" (statusUpdated)="handleStatusUpdate($event)">
   </app-user-profile>
