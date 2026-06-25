@@ -1,6 +1,7 @@
 <div class="parent-container">
   <h2 class="page-title">🏢 Main Dashboard Page</h2>
 
+  <!-- Flight Search Section (Handles auto-cancellation via switchMap) -->
   <div class="card card-search">
     <h3 class="card-title">🔍 Flight Search (switchMap)</h3>
     <input
@@ -13,6 +14,7 @@
     <p class="status-text"><b>Live Server Status:</b> {{ searchResult }}</p>
   </div>
 
+  <!-- Ticket Booking Section (Handles concurrent streams via mergeMap) -->
   <div class="card card-booking">
     <h3 class="card-title">🎫 Ticket Booking (mergeMap)</h3>
     <button class="btn btn-info" (click)="onBookFlight()">
@@ -25,10 +27,14 @@
 
   <hr class="divider" />
 
-  <p>
-    Current Data in Dashboard: <b>{{ user.name }}</b> ({{ user.role }})
+  <!-- Parent Component View: Listens directly to user$ stream using async pipe -->
+  <p *ngIf="user$ | async as currentUser">
+    Current Data in Dashboard: <b>{{ currentUser.name }}</b> ({{
+      currentUser.role
+    }})
   </p>
 
+  <!-- Action Buttons for Data Updates and Navigation -->
   <div class="button-group">
     <button class="btn btn-wrong" (click)="updateWrongWay()">
       Mutate Data (Wrong Way)
@@ -37,8 +43,9 @@
     <button class="btn btn-right" (click)="updateRightWay()">
       New Reference (Right Way)
     </button>
-  </div>
 
-  <app-user-profile [user]="user" (statusUpdated)="handleStatusUpdate($event)">
-  </app-user-profile>
+    <a [routerLink]="['/profile', bookingCount]" class="btn-link">
+      Link to Profile (ID: {{ bookingCount }})
+    </a>
+  </div>
 </div>

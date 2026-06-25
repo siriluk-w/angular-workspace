@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subject, merge, of } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { switchMap, mergeMap, delay } from 'rxjs/operators';
-import { UserProfileComponent } from '../user-profile/user-profile.component';
+import { RouterLink } from '@angular/router';
+import { UserService } from '../../core/services/user.service';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, UserProfileComponent],
+  imports: [CommonModule, RouterLink],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
@@ -17,9 +18,11 @@ export class DashboardComponent implements OnInit {
 
   private bookingSubject = new Subject<number>();
   bookingLogs: string[] = [];
-  private bookingCount = 0;
+  bookingCount = 0;
 
-  user = { name: 'John Doe', role: 'Software Engineer' };
+  user$ = this.userService.user$;
+
+  constructor(private userService: UserService) {}
 
   ngOnInit(): void {
     // 1. switchMap logic for search
@@ -65,22 +68,19 @@ export class DashboardComponent implements OnInit {
   }
 
   updateWrongWay(): void {
-    this.user.name = 'Jonathan Doe';
-    console.log(
-      'Step 1 [Dashboard] Object property mutated in place:',
-      this.user,
-    );
+    const currentUser = (this.userService as any).userSubject$.value;
+    currentUser.name = 'Jonathan Doe (Mutated)';
+
+    this.userService.updateUser(currentUser);
   }
 
   updateRightWay(): void {
-    this.user = {
-      ...this.user,
-      name: 'Jonathan Doe',
-    };
-    console.log(
-      'Step 1 [Dashboard] Created a new object reference in memory:',
-      this.user,
-    );
+    const currentUser = (this.userService as any).userSubject$.value;
+
+    this.userService.updateUser({
+      ...currentUser,
+      name: 'Jonathan Doe (New Ref)',
+    });
   }
 
   handleStatusUpdate(messageFromChild: string): void {

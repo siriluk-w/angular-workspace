@@ -1,12 +1,32 @@
-<div class="child-container">
-  <h3 class="child-title">Child Component (UserProfileComponent)</h3>
-  <p class="strategy-badge">
-    <b>Detection Strategy:</b> ChangeDetectionStrategy.OnPush
-  </p>
-  <p><b>Name:</b> {{ user.name }}</p>
-  <p><b>Role:</b> {{ user.role }}</p>
+<div class="profile-container">
+  <div *ngIf="user$ | async as currentUser" class="legacy-profile-card">
+    <h3 class="card-title">Central State Component (Shared Service)</h3>
+    <p class="profile-info">
+      Name: <strong>{{ currentUser.name }}</strong>
+    </p>
+    <p class="profile-info">
+      Role: <strong>{{ currentUser.role }}</strong>
+    </p>
 
-  <button class="action-btn" (click)="sendNotificationToParent()">
-    Submit Data to Parent
-  </button>
+    <button class="btn-notify" (click)="sendNotificationToParent()">
+      Trigger Global Broadcast Notification
+    </button>
+  </div>
+
+  <hr class="section-divider" />
+
+  <div class="routing-profile-card">
+    <h3 class="card-title">Dynamic Route Component</h3>
+
+    <div *ngIf="userId; else noIdTemplate" class="id-badge">
+      Currently viewing profile for User ID:
+      <span class="highlight">{{ userId }}</span>
+    </div>
+
+    <ng-template #noIdTemplate>
+      <p class="text-muted">
+        This is the default profile page. No specific User ID provided.
+      </p>
+    </ng-template>
+  </div>
 </div>

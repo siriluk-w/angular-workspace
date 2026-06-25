@@ -104,6 +104,30 @@
     }
   }
 
+  .btn-link {
+    display: inline-block;
+    background-color: #17a2b8;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #138496;
+    }
+  }
+
+  .test-lab-zone {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px dashed #ff9800;
+    background-color: #fff9f0; // แถมสีพื้นหลังนวลตาให้ดูเป็นโซนห้องแล็บชัด ๆ ค๊า
+    border-radius: 8px;
+  }
+
   .divider {
     border: 0;
     border-top: 1px solid #eee;

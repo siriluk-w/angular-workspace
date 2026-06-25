@@ -1,3 +1,14 @@
-<div class="container-outer">
-  <app-dashboard></app-dashboard>
-</div>
+<header class="main-header">
+  <nav class="navbar">
+    <a class="nav-link" routerLink="/dashboard" routerLinkActive="active-route"
+      >Dashboard</a
+    >
+    <a class="nav-link" routerLink="/profile" routerLinkActive="active-route"
+      >My Profile</a
+    >
+  </nav>
+</header>
+
+<main class="content-container">
+  <router-outlet></router-outlet>
+</main>
